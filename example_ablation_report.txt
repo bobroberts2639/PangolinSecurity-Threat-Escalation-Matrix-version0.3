@@ -1,0 +1,51 @@
+==============================================================================
+PROJECT TIRESIAS -- PHASE 1 DESTINATION-IP ABLATION
+==============================================================================
+
+VERDICT: GO
+
+  * Ablated PR-AUC 0.8701 beats every baseline (JA4+ 0.3750, time-lagged IOC (lag=0d) 0.5417).
+  * Ablated arm generalises on 4/4 held-out families (recall >= 0.20).
+  * Relative PR-AUC drop under ablation is -2.4%, a statistically detectable but small degradation, within the pre-registered 20% bound.
+  * The signal is behavioural, not infrastructural. This is the finding the entire programme rests on -- put this plot in every future deck.
+
+------------------------------------------------------------------------------
+Retrieval (MNEMOSYNE k-NN)
+------------------------------------------------------------------------------
+  full:    PR-AUC 0.8493
+  ablated: PR-AUC 0.8701
+  trivial: PR-AUC 0.3750  (random ranking = positive rate)
+  skill:   0.7921  (share of available lift over trivial; floor 0.1)
+
+  PR-AUC: full=0.8493 -> ablated=0.8701
+      delta=+0.0208 (+2.4%) 95% CI [+0.0057, +0.0335] -- difference detectable
+
+------------------------------------------------------------------------------
+Supervised baseline (XGBoost)
+------------------------------------------------------------------------------
+  full:    PR-AUC 0.4929
+  ablated: PR-AUC 0.5564
+
+  PR-AUC: full=0.4929 -> ablated=0.5564
+      delta=+0.0635 (+12.9%) 95% CI [+0.0405, +0.0907] -- difference detectable
+
+------------------------------------------------------------------------------
+Baseline gate -- what a defender already has
+------------------------------------------------------------------------------
+  [beaten] JA4+                               PR-AUC 0.3750
+  [beaten] time-lagged IOC (lag=0d)           PR-AUC 0.5417
+
+------------------------------------------------------------------------------
+Per-family recall, ablated arm (@ 1% FPR)
+------------------------------------------------------------------------------
+  [ok  ] family-07                    0.4533
+  [ok  ] family-04                    0.4400
+  [ok  ] family-06                    0.4067
+  [ok  ] family-02                    0.3933
+
+------------------------------------------------------------------------------
+Feature sets:  full = 1558 dims, ablated = 598 dims
+Thresholds:    THRESHOLDS.md
+Environment:   knn=numpy brute force (SLOW -- pip install faiss-cpu), supervised=numpy logistic (WEAK -- pip install xgboost)
+Seed:          20260808   Runtime: 69.7s
+==============================================================================

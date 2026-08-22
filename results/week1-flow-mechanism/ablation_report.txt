@@ -1,0 +1,53 @@
+==============================================================================
+PROJECT TIRESIAS -- PHASE 1 DESTINATION-IP ABLATION
+==============================================================================
+
+VERDICT: INCONCLUSIVE
+
+  * No baselines supplied, so two of the four GO criteria -- beating JA4+ and beating time-lagged IOC matching -- could not be checked. A detector that loses to a free fingerprint matcher is not a result, so GO is not available without them.
+  * Run `baselines --out-dir <dir>` and pass `--baselines <dir>/baselines.json`.
+
+------------------------------------------------------------------------------
+Retrieval (MNEMOSYNE k-NN)
+------------------------------------------------------------------------------
+  full:    PR-AUC 0.8892
+  ablated: PR-AUC 0.8698
+  trivial: PR-AUC 0.5000  (random ranking = positive rate)
+  skill:   0.7396  (share of available lift over trivial; floor 0.1)
+
+  PR-AUC: full=0.8892 -> ablated=0.8698
+      delta=-0.0195 (-2.2%) 95% CI [-0.0221, -0.0172] -- difference detectable
+
+------------------------------------------------------------------------------
+Supervised baseline (XGBoost)
+------------------------------------------------------------------------------
+  full:    PR-AUC 0.9306
+  ablated: PR-AUC 0.9096
+
+  PR-AUC: full=0.9306 -> ablated=0.9096
+      delta=-0.0211 (-2.3%) 95% CI [-0.0236, -0.0187] -- difference detectable
+
+  NOTE: the supervised baseline beats retrieval on the ablated features.
+  That is a real finding, not a bug -- it means the value is in the
+  featurisation rather than the retrieval, and MNEMOSYNE's architecture
+  story needs revisiting before Phase 2.
+
+------------------------------------------------------------------------------
+Baseline gate -- what a defender already has
+------------------------------------------------------------------------------
+  NONE SUPPLIED -- 'beats JA4+' and 'beats time-lagged IOC' could not
+  be checked, so GO is unavailable. Run `baselines --out-dir` first.
+
+------------------------------------------------------------------------------
+Per-family recall, ablated arm (@ 1% FPR)
+------------------------------------------------------------------------------
+  [ok  ] menti                        0.9959
+  [ok  ] neris                        0.4508
+  [ok  ] virut                        0.2051
+
+------------------------------------------------------------------------------
+Feature sets:  full = 406 dims, ablated = 166 dims
+Thresholds:    THRESHOLDS.md
+Environment:   knn=numpy brute force (SLOW -- pip install faiss-cpu), supervised=numpy logistic (WEAK -- pip install xgboost)
+Seed:          20260808   Runtime: 40.6s
+==============================================================================

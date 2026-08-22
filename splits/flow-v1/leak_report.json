@@ -1,0 +1,20 @@
+[
+  {
+    "key": "dst_ip",
+    "shared_values": 204,
+    "train_values": 6103,
+    "test_values": 3544,
+    "jaccard": 0.021603304034734726,
+    "test_flows_on_shared": 6642,
+    "test_flow_fraction": 0.3249669749009247
+  },
+  {
+    "key": "dst_ip_24",
+    "shared_values": 178,
+    "train_values": 4962,
+    "test_values": 2907,
+    "jaccard": 0.023143934468859706,
+    "test_flows_on_shared": 7361,
+    "test_flow_fraction": 0.36014482117520424
+  }
+]

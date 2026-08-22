@@ -1,0 +1,23 @@
+# Project Tiresias -- Phase 1 harness
+# Python 3.11 or 3.12 recommended (faiss and xgboost wheels lag the newest minor).
+
+# --- required -------------------------------------------------------------
+numpy>=1.26,<3
+pandas>=2.1
+
+# --- strongly recommended -------------------------------------------------
+# Without these the harness still runs, but k-NN falls back to numpy brute force
+# (slow) and the supervised arm falls back to logistic regression (weak). The
+# ablation report prints which backend was used.
+faiss-cpu>=1.8
+xgboost>=2.0
+scikit-learn>=1.4
+scipy>=1.11
+
+# --- storage and reporting ------------------------------------------------
+pyarrow>=15          # Parquet; use Parquet not CSV past raw ingest
+duckdb>=0.10         # reads Parquet directly, good window functions for the IOC baseline
+matplotlib>=3.8
+
+# --- development ----------------------------------------------------------
+pytest>=8.0          # optional: run_tests.py works without it

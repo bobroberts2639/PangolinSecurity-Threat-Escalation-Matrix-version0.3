@@ -1,0 +1,29 @@
+{
+  "benign_strategy": "stratified",
+  "content_hash": "f0be94a79f02e4c7",
+  "family_counts": {
+    "menti": 3729,
+    "murlo": 4000,
+    "neris": 12000,
+    "nsis.ay": 1728,
+    "rbot": 14044,
+    "sogou": 46,
+    "virut": 4710
+  },
+  "n_test_families": 3,
+  "seed": 20260808,
+  "test_families": [
+    "menti",
+    "neris",
+    "virut"
+  ],
+  "test_flows": 30791,
+  "test_malicious": 20439,
+  "train_families": [
+    "murlo",
+    "nsis.ay",
+    "rbot"
+  ],
+  "train_flows": 45969,
+  "train_malicious": 19772
+}
